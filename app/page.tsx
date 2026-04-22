@@ -8,17 +8,56 @@ export default function Home() {
   const router = useRouter();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-violet-50 to-indigo-50">
+    <div className="relative min-h-screen overflow-hidden bg-[#f8f9fb]">
 
-      {/* Background orbs */}
-      <div className="absolute top-[-120px] left-[-120px] w-[450px] h-[450px] bg-violet-200 opacity-40 rounded-full blur-3xl animate-float pointer-events-none" />
-      <div className="absolute top-[5%] right-[-100px] w-[350px] h-[350px] bg-indigo-200 opacity-30 rounded-full blur-3xl animate-float animation-delay-2000 pointer-events-none" />
-      <div className="absolute bottom-[-100px] left-[15%] w-[500px] h-[500px] bg-purple-100 opacity-50 rounded-full blur-3xl animate-float animation-delay-4000 pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[5%] w-[300px] h-[300px] bg-blue-100 opacity-40 rounded-full blur-3xl animate-float animation-delay-2000 pointer-events-none" />
+      {/* ── Vertical grid lines (subtle, like reference) ── */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="h-full w-full grid-bg" />
+      </div>
+
+      {/* ── Main teal-blue-green organic blob — right side ── */}
+      <div
+        className="absolute top-[-80px] right-[-120px] w-[620px] h-[620px] rounded-full pointer-events-none animate-blob"
+        style={{
+          background: "radial-gradient(ellipse at 60% 40%, #2dd4bf 0%, #06b6d4 35%, #22c55e 65%, #3b82f6 100%)",
+          filter: "blur(72px)",
+          opacity: 0.35,
+        }}
+      />
+      {/* Secondary smaller blob — bottom right */}
+      <div
+        className="absolute bottom-[5%] right-[10%] w-[320px] h-[320px] rounded-full pointer-events-none animate-blob animation-delay-2000"
+        style={{
+          background: "radial-gradient(ellipse, #0ea5e9 0%, #14b8a6 60%, #86efac 100%)",
+          filter: "blur(60px)",
+          opacity: 0.25,
+        }}
+      />
+      {/* Faint left accent blob */}
+      <div
+        className="absolute bottom-[20%] left-[-80px] w-[280px] h-[280px] rounded-full pointer-events-none animate-float animation-delay-4000"
+        style={{
+          background: "radial-gradient(ellipse, #818cf8 0%, #c4b5fd 100%)",
+          filter: "blur(64px)",
+          opacity: 0.18,
+        }}
+      />
+
+      {/* ── Floating abstract elements (small decorative shapes) ── */}
+      {/* Top-right small teal dot */}
+      <div className="absolute top-[8%] right-[18%] w-5 h-5 rounded-full bg-teal-400 opacity-60 animate-float pointer-events-none shadow-lg shadow-teal-300" />
+      {/* Mid-right ring */}
+      <div className="absolute top-[35%] right-[6%] w-8 h-8 rounded-full border-2 border-cyan-400 opacity-40 animate-float animation-delay-2000 pointer-events-none" />
+      {/* Bottom-left small green dot */}
+      <div className="absolute bottom-[28%] left-[8%] w-4 h-4 rounded-full bg-green-400 opacity-50 animate-float animation-delay-4000 pointer-events-none shadow-md shadow-green-300" />
+      {/* Top-left small indigo square */}
+      <div className="absolute top-[22%] left-[5%] w-3 h-3 rounded bg-indigo-400 opacity-40 rotate-12 animate-float animation-delay-2000 pointer-events-none" />
+      {/* Center-right small blue diamond */}
+      <div className="absolute top-[55%] right-[22%] w-3 h-3 bg-blue-400 opacity-35 rotate-45 animate-float pointer-events-none" />
 
       <div className="relative z-10">
         {/* Header */}
-        <header className="bg-white/70 backdrop-blur-md border-b border-violet-100 shadow-sm sticky top-0 z-20">
+        <header className="bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm sticky top-0 z-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
@@ -51,7 +90,7 @@ export default function Home() {
 
           {/* Cards Grid */}
           <section id="solutions">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
               {solutions.map((card) => (
                 <div
                   key={card.id}
@@ -72,10 +111,10 @@ export default function Home() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-violet-100 mt-16 py-8 text-center text-sm text-gray-400">
+        <footer className="border-t border-gray-100 mt-16 py-8 text-center text-sm text-gray-400">
           © 2026 BizSolutions. All rights reserved.
         </footer>
       </div>
     </div>
-  );
+  ); 
 }

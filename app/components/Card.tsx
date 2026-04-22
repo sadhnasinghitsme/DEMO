@@ -22,7 +22,7 @@ export default function Card({ card, isSelected, onClick }: CardProps) {
       onClick={() => onClick(card)}
       aria-pressed={isSelected}
       className={`
-        group relative flex flex-col items-center justify-center gap-4 p-7
+        group relative flex flex-col items-center justify-center gap-5 p-10
         rounded-2xl cursor-pointer text-center w-full
         transition-all duration-300 ease-in-out
         shadow-lg hover:shadow-2xl hover:scale-105 hover:-translate-y-1.5
@@ -69,7 +69,7 @@ export default function Card({ card, isSelected, onClick }: CardProps) {
       {/* Icon */}
       <div
         className={`
-          relative w-16 h-16 rounded-2xl flex items-center justify-center text-3xl
+          relative w-20 h-20 rounded-2xl flex items-center justify-center text-4xl
           transition-all duration-300
           shadow-md group-hover:shadow-lg
           ${isSelected ? `${card.color} text-white scale-110` : `${card.color} text-white`}
@@ -104,3 +104,4 @@ export default function Card({ card, isSelected, onClick }: CardProps) {
     </button>
   );
 }
+   

@@ -220,6 +220,60 @@ export const solutions: SolutionData[] = [
       </div>
     ),
   },
+  {
+    id: "school",
+    title: "School Software Management",
+    icon: "🏫",
+    color: "bg-teal-600",
+    gradient: "#0d9488 #0891b2",
+    description:
+      "A comprehensive school management system that digitizes every aspect of school operations — from admissions and academics to fees, exams, and parent communication.",
+    features: [
+      "Student Admissions & Enrollment",
+      "Timetable & Class Scheduling",
+      "Attendance Tracking (Students & Staff)",
+      "Exam & Grade Management",
+      "Fee Collection & Receipts",
+      "Parent & Teacher Communication Portal",
+    ],
+    mockUI: (
+      <div className="bg-teal-50 rounded-xl p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold text-teal-700">Today&apos;s Overview</span>
+          <span className="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded-full">Live</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { label: "Students", value: "842", color: "bg-teal-100 text-teal-700" },
+            { label: "Classes", value: "24", color: "bg-cyan-100 text-cyan-700" },
+            { label: "Teachers", value: "56", color: "bg-blue-100 text-blue-700" },
+          ].map((stat, i) => (
+            <div key={i} className={`rounded-lg p-3 text-center ${stat.color}`}>
+              <p className="text-xl font-bold">{stat.value}</p>
+              <p className="text-xs font-medium">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+        {[
+          { subject: "Mathematics", class: "Grade 10-A", time: "09:00 AM", status: "Ongoing" },
+          { subject: "Science", class: "Grade 8-B", time: "10:30 AM", status: "Upcoming" },
+          { subject: "English", class: "Grade 9-C", time: "12:00 PM", status: "Upcoming" },
+        ].map((cls, i) => (
+          <div key={i} className="flex items-center justify-between bg-white rounded-lg px-4 py-2.5 shadow-sm">
+            <div>
+              <p className="text-sm font-medium text-gray-800">{cls.subject}</p>
+              <p className="text-xs text-gray-500">{cls.class} · {cls.time}</p>
+            </div>
+            <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
+              cls.status === "Ongoing" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
+            }`}>
+              {cls.status}
+            </span>
+          </div>
+        ))}
+      </div>
+    ),
+  },
 ];
 
 export function getSolution(id: string): SolutionData | undefined {

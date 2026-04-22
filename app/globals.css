@@ -71,3 +71,22 @@ body {
 .animate-float {
   animation: float 8s ease-in-out infinite;
 }
+
+/* ── Futuristic vertical grid lines ── */
+.grid-bg {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(99, 102, 241, 0.06) 79px,
+      rgba(99, 102, 241, 0.06) 80px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 79px,
+      rgba(99, 102, 241, 0.04) 79px,
+      rgba(99, 102, 241, 0.04) 80px
+    );
+}

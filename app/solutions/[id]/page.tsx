@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useState, useRef } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSolution } from "../../lib/solutions";
@@ -18,17 +18,49 @@ const businessTypes = [
   "Other",
 ];
 
+const budgetOptions = [
+  "Under $5,000",
+  "$5,000 – $15,000",
+  "$15,000 – $50,000",
+  "$50,000 – $100,000",
+  "Above $100,000",
+  "Not sure yet",
+];
+
+const timelineOptions = [
+  "ASAP (within 1 month)",
+  "1 – 3 months",
+  "3 – 6 months",
+  "6 – 12 months",
+  "More than 12 months",
+  "Flexible",
+];
+
 interface FormData {
   name: string;
-  businessType: string;
+  email: string;
   phone: string;
+  companyName: string;
+  website: string;
+  businessType: string;
+  location: string;
+  budget: string;
+  timeline: string;
+  projectRequirement: string;
+  message: string;
+  file: File | null;
 }
 
 interface FormErrors {
   name?: string;
-  businessType?: string;
+  email?: string;
   phone?: string;
+  businessType?: string;
 }
+
+const inputClass = "w-full px-4 py-3 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-gray-200 bg-white hover:border-violet-300";
+const errorInputClass = "w-full px-4 py-3 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-red-400 bg-red-50";
+const labelClass = "block text-sm font-semibold text-gray-700 mb-1.5";
 
 export default function SolutionPage({
   params,
@@ -37,35 +69,68 @@ export default function SolutionPage({
 }) {
   const { id } = use(params);
   const solution = getSolution(id);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const [form, setForm] = useState<FormData>({ name: "", businessType: "", phone: "" });
+  const emptyForm: FormData = {
+    name: "", email: "", phone: "", companyName: "", website: "",
+    businessType: "", location: "", budget: "", timeline: "",
+    projectRequirement: "", message: "", file: null,
+  };
+
+  const [form, setForm] = useState<FormData>(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
   if (!solution) notFound();
 
   const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-    if (!form.name.trim()) newErrors.name = "Name is required.";
-    if (!form.businessType) newErrors.businessType = "Please select a business type.";
-    if (!form.phone.trim()) {
-      newErrors.phone = "Phone number is required.";
-    } else if (!/^\+?[\d\s\-()]{7,15}$/.test(form.phone.trim())) {
-      newErrors.phone = "Enter a valid phone number.";
+    const e: FormErrors = {};
+    if (!form.name.trim()) e.name = "Name is required.";
+    if (!form.email.trim()) {
+      e.email = "Email is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      e.email = "Enter a valid email address.";
     }
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    if (!form.phone.trim()) {
+      e.phone = "Phone number is required.";
+    } else if (!/^\+?[\d\s\-()]{7,15}$/.test(form.phone.trim())) {
+      e.phone = "Enter a valid phone number.";
+    }
+    if (!form.businessType) e.businessType = "Please select a business type.";
+    setErrors(e);
+    return Object.keys(e).length === 0;
   };
 
   const handleChange = (field: keyof FormData, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (field in errors) setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    setForm((prev) => ({ ...prev, file }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) setSubmitted(true);
   };
+
+  const Field = ({ id, label, required, error, children }: {
+    id: string; label: string; required?: boolean; error?: string; children: React.ReactNode;
+  }) => (
+    <div>
+      <label className={labelClass} htmlFor={id}>
+        {label} {required && <span className="text-red-500">*</span>}
+      </label>
+      {children}
+      {error && (
+        <p className="text-red-500 text-xs mt-1.5 flex items-center gap-1">
+          <span>⚠</span> {error}
+        </p>
+      )}
+    </div>
+  );
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-violet-50 to-indigo-50">
@@ -79,15 +144,10 @@ export default function SolutionPage({
         <header className="bg-white/70 backdrop-blur-md border-b border-violet-100 shadow-sm sticky top-0 z-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                B
-              </div>
+              <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">B</div>
               <span className="text-lg font-bold text-gray-900">BizSolutions</span>
             </Link>
-            <Link
-              href="/"
-              className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-violet-600 transition-colors"
-            >
+            <Link href="/" className="text-sm text-gray-500 hover:text-violet-600 transition-colors">
               ← Back to Solutions
             </Link>
           </div>
@@ -95,45 +155,34 @@ export default function SolutionPage({
 
         <main className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
 
-          {/* ── Hero banner ── */}
+          {/* Hero banner */}
           <section className={`${solution.color} rounded-2xl p-8 text-white shadow-xl`}>
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-4xl shadow-inner">
                 {solution.icon}
               </div>
               <div>
-                <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-1">
-                  Industry Solution
-                </p>
+                <p className="text-white/70 text-sm font-medium uppercase tracking-widest mb-1">Industry Solution</p>
                 <h1 className="text-3xl sm:text-4xl font-extrabold">{solution.title} Solution</h1>
                 <p className="text-white/80 mt-1 text-sm max-w-xl">{solution.description}</p>
               </div>
             </div>
           </section>
 
-          {/* ── Features + Live Preview ── */}
+          {/* Features + Live Preview */}
           <section className="grid md:grid-cols-2 gap-8">
-            {/* Features */}
             <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-7 space-y-5">
               <h2 className="text-xl font-bold text-gray-900">Key Features</h2>
               <ul className="space-y-3">
                 {solution.features.map((feature, i) => (
                   <li key={i} className="flex items-start gap-3 text-gray-700">
-                    <span className={`mt-0.5 w-5 h-5 rounded-full ${solution.color} text-white flex items-center justify-center text-xs font-bold flex-shrink-0`}>
-                      ✓
-                    </span>
+                    <span className={`mt-0.5 w-5 h-5 rounded-full ${solution.color} text-white flex items-center justify-center text-xs font-bold flex-shrink-0`}>✓</span>
                     <span className="text-sm leading-relaxed">{feature}</span>
                   </li>
                 ))}
               </ul>
-
-              {/* Stats row */}
               <div className="grid grid-cols-3 gap-3 pt-2">
-                {[
-                  { label: "Clients", value: "500+" },
-                  { label: "Uptime", value: "99.9%" },
-                  { label: "Support", value: "24/7" },
-                ].map((stat, i) => (
+                {[{ label: "Clients", value: "500+" }, { label: "Uptime", value: "99.9%" }, { label: "Support", value: "24/7" }].map((stat, i) => (
                   <div key={i} className="bg-violet-50 rounded-xl p-3 text-center">
                     <p className="text-lg font-extrabold text-violet-700">{stat.value}</p>
                     <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
@@ -141,131 +190,168 @@ export default function SolutionPage({
                 ))}
               </div>
             </div>
-
-            {/* Live Preview */}
             <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-7 space-y-4">
               <h2 className="text-xl font-bold text-gray-900">Live Preview</h2>
               {solution.mockUI}
             </div>
           </section>
 
-          {/* ── Client Query Form ── */}
+          {/* Client Query Form */}
           <section id="contact" className="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
-            {/* Form header */}
             <div className={`${solution.color} px-8 py-6 text-white`}>
               <h2 className="text-2xl font-bold">Get This Solution</h2>
-              <p className="text-white/75 text-sm mt-1">
-                Fill in your details and our team will reach out within 24 hours.
-              </p>
+              <p className="text-white/75 text-sm mt-1">Fill in your details and our team will reach out within 24 hours.</p>
             </div>
 
             <div className="p-8">
               {submitted ? (
-                /* ── Success state ── */
                 <div className="text-center py-10 space-y-4">
-                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mx-auto">
-                    ✅
-                  </div>
+                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mx-auto">✅</div>
                   <h3 className="text-2xl font-bold text-gray-800">Request Submitted!</h3>
                   <p className="text-gray-500 max-w-sm mx-auto">
-                    Thanks, <span className="font-semibold text-gray-700">{form.name}</span>! Our team will contact
-                    you shortly about the{" "}
+                    Thanks, <span className="font-semibold text-gray-700">{form.name}</span>! Our team will contact you shortly about the{" "}
                     <span className="font-semibold text-gray-700">{solution.title}</span> solution.
                   </p>
                   <div className="flex gap-3 justify-center pt-2">
                     <button
-                      onClick={() => {
-                        setSubmitted(false);
-                        setForm({ name: "", businessType: "", phone: "" });
-                      }}
+                      onClick={() => { setSubmitted(false); setForm(emptyForm); }}
                       className="px-6 py-2.5 border border-gray-200 text-gray-600 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
                     >
                       Submit Another
                     </button>
-                    <Link
-                      href="/"
-                      className={`px-6 py-2.5 ${solution.color} text-white rounded-xl font-semibold hover:opacity-90 transition-opacity`}
-                    >
+                    <Link href="/" className={`px-6 py-2.5 ${solution.color} text-white rounded-xl font-semibold hover:opacity-90 transition-opacity`}>
                       Back to Solutions
                     </Link>
                   </div>
                 </div>
               ) : (
-                /* ── Form ── */
-                <form onSubmit={handleSubmit} noValidate className="max-w-lg mx-auto space-y-5">
-                  {/* Name */}
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+
+                  {/* Section: Personal Info */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="name">
-                      Full Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      id="name"
-                      type="text"
-                      placeholder="e.g. John Smith"
-                      value={form.name}
-                      onChange={(e) => handleChange("name", e.target.value)}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors ${
-                        errors.name ? "border-red-400 bg-red-50" : "border-gray-200 bg-gray-50 hover:border-gray-300"
-                      }`}
-                    />
-                    {errors.name && (
-                      <p className="text-red-500 text-xs mt-1.5 flex items-center gap-1">
-                        <span>⚠</span> {errors.name}
-                      </p>
-                    )}
+                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <span className="h-px flex-1 bg-gray-100" />Personal Information<span className="h-px flex-1 bg-gray-100" />
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <Field id="name" label="Full Name" required error={errors.name}>
+                        <input id="name" type="text" placeholder="e.g. John Smith" value={form.name}
+                          onChange={(e) => handleChange("name", e.target.value)}
+                          className={errors.name ? errorInputClass : inputClass} />
+                      </Field>
+                      <Field id="email" label="Email Address" required error={errors.email}>
+                        <input id="email" type="email" placeholder="e.g. john@company.com" value={form.email}
+                          onChange={(e) => handleChange("email", e.target.value)}
+                          className={errors.email ? errorInputClass : inputClass} />
+                      </Field>
+                      <Field id="phone" label="Phone Number" required error={errors.phone}>
+                        <input id="phone" type="tel" placeholder="e.g. +1 555 000 1234" value={form.phone}
+                          onChange={(e) => handleChange("phone", e.target.value)}
+                          className={errors.phone ? errorInputClass : inputClass} />
+                      </Field>
+                      <Field id="location" label="Location">
+                        <input id="location" type="text" placeholder="e.g. New York, USA" value={form.location}
+                          onChange={(e) => handleChange("location", e.target.value)}
+                          className={inputClass} />
+                      </Field>
+                    </div>
                   </div>
 
-                  {/* Business Type */}
+                  {/* Section: Business Info */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="businessType">
-                      Business Type <span className="text-red-500">*</span>
-                    </label>
-                    <select
-                      id="businessType"
-                      value={form.businessType}
-                      onChange={(e) => handleChange("businessType", e.target.value)}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors appearance-none ${
-                        errors.businessType
-                          ? "border-red-400 bg-red-50"
-                          : "border-gray-200 bg-gray-50 hover:border-gray-300"
-                      }`}
+                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <span className="h-px flex-1 bg-gray-100" />Business Information<span className="h-px flex-1 bg-gray-100" />
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <Field id="companyName" label="Company Name">
+                        <input id="companyName" type="text" placeholder="e.g. Acme Corp" value={form.companyName}
+                          onChange={(e) => handleChange("companyName", e.target.value)}
+                          className={inputClass} />
+                      </Field>
+                      <Field id="website" label="Website">
+                        <input id="website" type="url" placeholder="e.g. https://yourcompany.com" value={form.website}
+                          onChange={(e) => handleChange("website", e.target.value)}
+                          className={inputClass} />
+                      </Field>
+                      <Field id="businessType" label="Business Type" required error={errors.businessType}>
+                        <select id="businessType" value={form.businessType}
+                          onChange={(e) => handleChange("businessType", e.target.value)}
+                          className={`appearance-none ${errors.businessType ? errorInputClass : inputClass}`}>
+                          <option value="">Select your business type</option>
+                          {businessTypes.map((t) => <option key={t}>{t}</option>)}
+                        </select>
+                      </Field>
+                      <Field id="location2" label="Location">
+                        <input id="location2" type="text" placeholder="City, Country" value={form.location}
+                          onChange={(e) => handleChange("location", e.target.value)}
+                          className={inputClass} />
+                      </Field>
+                    </div>
+                  </div>
+
+                  {/* Section: Project Details */}
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <span className="h-px flex-1 bg-gray-100" />Project Details<span className="h-px flex-1 bg-gray-100" />
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <Field id="budget" label="Budget Range">
+                        <select id="budget" value={form.budget}
+                          onChange={(e) => handleChange("budget", e.target.value)}
+                          className={`appearance-none ${inputClass}`}>
+                          <option value="">Select budget range</option>
+                          {budgetOptions.map((b) => <option key={b}>{b}</option>)}
+                        </select>
+                      </Field>
+                      <Field id="timeline" label="Project Timeline">
+                        <select id="timeline" value={form.timeline}
+                          onChange={(e) => handleChange("timeline", e.target.value)}
+                          className={`appearance-none ${inputClass}`}>
+                          <option value="">Select timeline</option>
+                          {timelineOptions.map((t) => <option key={t}>{t}</option>)}
+                        </select>
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field id="projectRequirement" label="Project Requirements">
+                          <textarea id="projectRequirement" rows={3}
+                            placeholder="Describe what you need — features, integrations, scale, etc."
+                            value={form.projectRequirement}
+                            onChange={(e) => handleChange("projectRequirement", e.target.value)}
+                            className={`${inputClass} resize-none`} />
+                        </Field>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <Field id="message" label="Additional Message">
+                          <textarea id="message" rows={3}
+                            placeholder="Any other details, questions, or context you'd like to share…"
+                            value={form.message}
+                            onChange={(e) => handleChange("message", e.target.value)}
+                            className={`${inputClass} resize-none`} />
+                        </Field>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* File Upload */}
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <span className="h-px flex-1 bg-gray-100" />Attachments<span className="h-px flex-1 bg-gray-100" />
+                    </h3>
+                    <div
+                      onClick={() => fileRef.current?.click()}
+                      className="border-2 border-dashed border-violet-200 rounded-xl p-6 text-center cursor-pointer hover:border-violet-400 hover:bg-violet-50 transition-colors"
                     >
-                      <option value="">Select your business type</option>
-                      {businessTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.businessType && (
-                      <p className="text-red-500 text-xs mt-1.5 flex items-center gap-1">
-                        <span>⚠</span> {errors.businessType}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="phone">
-                      Phone Number <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      placeholder="e.g. +1 555 000 1234"
-                      value={form.phone}
-                      onChange={(e) => handleChange("phone", e.target.value)}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors ${
-                        errors.phone
-                          ? "border-red-400 bg-red-50"
-                          : "border-gray-200 bg-gray-50 hover:border-gray-300"
-                      }`}
-                    />
-                    {errors.phone && (
-                      <p className="text-red-500 text-xs mt-1.5 flex items-center gap-1">
-                        <span>⚠</span> {errors.phone}
-                      </p>
-                    )}
+                      <input ref={fileRef} type="file" className="hidden" onChange={handleFile}
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" />
+                      <div className="text-3xl mb-2">📎</div>
+                      {form.file ? (
+                        <p className="text-sm font-semibold text-violet-700">{form.file.name}</p>
+                      ) : (
+                        <>
+                          <p className="text-sm font-semibold text-gray-700">Click to upload a file</p>
+                          <p className="text-xs text-gray-400 mt-1">PDF, DOC, XLS, PNG, JPG — max 10MB</p>
+                        </>
+                      )}
+                    </div>
                   </div>
 
                   <button
@@ -283,7 +369,6 @@ export default function SolutionPage({
           </section>
         </main>
 
-        {/* Footer */}
         <footer className="border-t border-violet-100 mt-8 py-8 text-center text-sm text-gray-400">
           © 2026 BizSolutions. All rights reserved.
         </footer>
