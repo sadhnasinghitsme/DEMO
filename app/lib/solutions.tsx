@@ -6,6 +6,10 @@ export interface SolutionData {
   icon: string;
   color: string;
   gradient: string;
+  tagline?: string;
+  miniFeatures?: string[];
+  tag?: string;
+  stat?: string;
   description: string;
   features: string[];
   mockUI: React.ReactNode;
@@ -18,6 +22,10 @@ export const solutions: SolutionData[] = [
     icon: "🍽️",
     color: "bg-orange-500",
     gradient: "#f97316 #ef4444",
+    tagline: "Manage orders, tables & billing seamlessly",
+    miniFeatures: ["Digital menu & POS", "Table reservations", "Delivery tracking"],
+    tag: "Popular",
+    stat: "Used by 500+ restaurants",
     description:
       "A complete restaurant management platform that streamlines your operations from kitchen to table. Handle reservations, track orders in real-time, and delight your customers.",
     features: [
@@ -56,6 +64,10 @@ export const solutions: SolutionData[] = [
     icon: "🏗️",
     color: "bg-yellow-600",
     gradient: "#ca8a04 #f97316",
+    tagline: "Plan projects, track sites & manage budgets",
+    miniFeatures: ["Project scheduling", "Budget tracking", "Site compliance"],
+    tag: "New",
+    stat: "Trusted by 200+ firms",
     description:
       "End-to-end construction project management software that keeps your projects on time and within budget. Coordinate teams, track materials, and manage compliance effortlessly.",
     features: [
@@ -96,6 +108,10 @@ export const solutions: SolutionData[] = [
     icon: "🤝",
     color: "bg-blue-600",
     gradient: "#2563eb #6366f1",
+    tagline: "Track leads, sales & customer interactions",
+    miniFeatures: ["Lead tracking", "Email automation", "Sales analytics"],
+    tag: "Popular",
+    stat: "10k+ deals closed",
     description:
       "A powerful CRM solution to manage your customer relationships, track leads through the sales pipeline, and close deals faster with intelligent automation.",
     features: [
@@ -129,94 +145,67 @@ export const solutions: SolutionData[] = [
     ),
   },
   {
-    id: "hrpayroll",
-    title: "HR Payroll",
+    id: "hr-attendance",
+    title: "HR Payroll / Attendance",
     icon: "💼",
     color: "bg-green-600",
-    gradient: "#16a34a #0d9488",
+    gradient: "#16a34a #9333ea",
+    tagline: "Automate payroll, leaves & track attendance",
+    miniFeatures: ["Auto payslips & tax", "Biometric check-in", "Shift & leave management"],
+    tag: "Popular",
+    stat: "Zero payroll errors",
     description:
-      "Simplify your HR operations and payroll processing with an all-in-one platform. Automate salary calculations, manage employee records, and ensure compliance.",
+      "An all-in-one HR platform that automates payroll processing, manages employee records, and tracks attendance in real time. Reduce manual errors and gain full visibility into your workforce.",
     features: [
       "Employee Onboarding & Records",
       "Automated Payroll Processing",
       "Tax & Compliance Management",
-      "Leave & Benefits Administration",
-      "Performance Reviews",
-      "Payslip Generation",
-    ],
-    mockUI: (
-      <div className="bg-green-50 rounded-xl p-5 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-green-700">Payroll Summary</span>
-          <span className="text-xs bg-green-200 text-green-800 px-2 py-0.5 rounded-full">April 2026</span>
-        </div>
-        {[
-          { dept: "Engineering", employees: 18, amount: "$142,400" },
-          { dept: "Sales", employees: 12, amount: "$96,800" },
-          { dept: "Operations", employees: 9, amount: "$67,500" },
-        ].map((dept, i) => (
-          <div key={i} className="flex items-center justify-between bg-white rounded-lg px-4 py-2.5 shadow-sm">
-            <div>
-              <p className="text-sm font-medium text-gray-800">{dept.dept}</p>
-              <p className="text-xs text-gray-500">{dept.employees} employees</p>
-            </div>
-            <p className="text-sm font-semibold text-green-700">{dept.amount}</p>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "attendance",
-    title: "Attendance",
-    icon: "📋",
-    color: "bg-purple-600",
-    gradient: "#9333ea #6366f1",
-    description:
-      "Track employee attendance, manage shifts, and monitor work hours with precision. Reduce manual errors and gain real-time visibility into your workforce.",
-    features: [
       "Biometric & Mobile Check-in",
       "Shift Scheduling & Swaps",
+      "Leave & Benefits Administration",
       "Overtime & Late Tracking",
-      "Leave Request Management",
+      "Payslip Generation",
       "Real-time Attendance Dashboard",
       "Automated Reports & Alerts",
     ],
     mockUI: (
-      <div className="bg-purple-50 rounded-xl p-5 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-purple-700">Today&apos;s Attendance</span>
-          <span className="text-xs bg-purple-200 text-purple-800 px-2 py-0.5 rounded-full">Live</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
+      <div className="space-y-3">
+        <div className="bg-green-50 rounded-xl p-4 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold text-green-700">Payroll Summary</span>
+            <span className="text-xs bg-green-200 text-green-800 px-2 py-0.5 rounded-full">April 2026</span>
+          </div>
           {[
-            { label: "Present", value: "38", color: "bg-green-100 text-green-700" },
-            { label: "Absent", value: "4", color: "bg-red-100 text-red-700" },
-            { label: "Late", value: "3", color: "bg-yellow-100 text-yellow-700" },
-          ].map((stat, i) => (
-            <div key={i} className={`rounded-lg p-3 text-center ${stat.color}`}>
-              <p className="text-xl font-bold">{stat.value}</p>
-              <p className="text-xs font-medium">{stat.label}</p>
+            { dept: "Engineering", employees: 18, amount: "$142,400" },
+            { dept: "Sales", employees: 12, amount: "$96,800" },
+          ].map((dept, i) => (
+            <div key={i} className="flex items-center justify-between bg-white rounded-lg px-3 py-2 shadow-sm">
+              <div>
+                <p className="text-sm font-medium text-gray-800">{dept.dept}</p>
+                <p className="text-xs text-gray-500">{dept.employees} employees</p>
+              </div>
+              <p className="text-sm font-semibold text-green-700">{dept.amount}</p>
             </div>
           ))}
         </div>
-        {[
-          { name: "Alice Johnson", time: "09:02 AM", status: "On Time" },
-          { name: "Bob Martinez", time: "09:18 AM", status: "Late" },
-          { name: "Carol Smith", time: "08:55 AM", status: "On Time" },
-        ].map((emp, i) => (
-          <div key={i} className="flex items-center justify-between bg-white rounded-lg px-4 py-2.5 shadow-sm">
-            <div>
-              <p className="text-sm font-medium text-gray-800">{emp.name}</p>
-              <p className="text-xs text-gray-500">{emp.time}</p>
-            </div>
-            <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
-              emp.status === "On Time" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
-            }`}>
-              {emp.status}
-            </span>
+        <div className="bg-purple-50 rounded-xl p-4 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold text-purple-700">Today&apos;s Attendance</span>
+            <span className="text-xs bg-purple-200 text-purple-800 px-2 py-0.5 rounded-full">Live</span>
           </div>
-        ))}
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: "Present", value: "38", color: "bg-green-100 text-green-700" },
+              { label: "Absent", value: "4", color: "bg-red-100 text-red-700" },
+              { label: "Late", value: "3", color: "bg-yellow-100 text-yellow-700" },
+            ].map((stat, i) => (
+              <div key={i} className={`rounded-lg p-2 text-center ${stat.color}`}>
+                <p className="text-lg font-bold">{stat.value}</p>
+                <p className="text-xs font-medium">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     ),
   },
@@ -226,6 +215,10 @@ export const solutions: SolutionData[] = [
     icon: "🏫",
     color: "bg-teal-600",
     gradient: "#0d9488 #0891b2",
+    tagline: "Digitize admissions, exams & fee collection",
+    miniFeatures: ["Student records", "Exam & grades", "Fee automation"],
+    tag: "New",
+    stat: "842+ students managed",
     description:
       "A comprehensive school management system that digitizes every aspect of school operations — from admissions and academics to fees, exams, and parent communication.",
     features: [
@@ -269,6 +262,62 @@ export const solutions: SolutionData[] = [
             }`}>
               {cls.status}
             </span>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "manufacturing-scada",
+    title: "Manufacturing & Supervisory Control System",
+    icon: "🏭",
+    color: "bg-slate-700",
+    gradient: "#334155 #0f766e",
+    tagline: "Monitor production lines & control plant operations",
+    miniFeatures: ["Real-time SCADA monitoring", "Production scheduling", "Quality & OEE tracking"],
+    tag: "New",
+    stat: "99.9% uptime guaranteed",
+    description:
+      "An integrated manufacturing execution and supervisory control platform that gives you real-time visibility into your plant floor. Monitor machines, control processes, track production KPIs, and respond to alarms instantly.",
+    features: [
+      "Real-time Machine & Line Monitoring",
+      "SCADA Dashboard & Alarm Management",
+      "Production Scheduling & Work Orders",
+      "OEE (Overall Equipment Effectiveness) Tracking",
+      "Quality Control & Defect Logging",
+      "Inventory & Raw Material Management",
+      "Preventive Maintenance Scheduling",
+      "Shift Reports & Analytics",
+    ],
+    mockUI: (
+      <div className="bg-slate-50 rounded-xl p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold text-slate-700">Plant Floor — Live</span>
+          <span className="text-xs bg-green-200 text-green-800 px-2 py-0.5 rounded-full">● All Systems Online</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { label: "OEE", value: "87%", color: "bg-teal-100 text-teal-700" },
+            { label: "Units/hr", value: "340", color: "bg-slate-100 text-slate-700" },
+            { label: "Alarms", value: "2", color: "bg-red-100 text-red-700" },
+          ].map((stat, i) => (
+            <div key={i} className={`rounded-lg p-3 text-center ${stat.color}`}>
+              <p className="text-xl font-bold">{stat.value}</p>
+              <p className="text-xs font-medium">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+        {[
+          { line: "Line A — CNC Mill", status: "Running", throughput: "120 units/hr", color: "bg-green-100 text-green-700" },
+          { line: "Line B — Assembly", status: "Running", throughput: "98 units/hr", color: "bg-green-100 text-green-700" },
+          { line: "Line C — Packaging", status: "Warning", throughput: "72 units/hr", color: "bg-yellow-100 text-yellow-700" },
+        ].map((line, i) => (
+          <div key={i} className="flex items-center justify-between bg-white rounded-lg px-4 py-2.5 shadow-sm">
+            <div>
+              <p className="text-sm font-medium text-gray-800">{line.line}</p>
+              <p className="text-xs text-gray-500">{line.throughput}</p>
+            </div>
+            <span className={`text-xs font-semibold px-2 py-1 rounded-full ${line.color}`}>{line.status}</span>
           </div>
         ))}
       </div>

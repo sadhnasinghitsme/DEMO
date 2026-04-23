@@ -58,9 +58,9 @@ interface FormErrors {
   businessType?: string;
 }
 
-const inputClass = "w-full px-4 py-3 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-gray-200 bg-white hover:border-violet-300";
-const errorInputClass = "w-full px-4 py-3 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-red-400 bg-red-50";
-const labelClass = "block text-sm font-semibold text-gray-700 mb-1.5";
+const inputClass = "w-full px-3 py-2 rounded-lg border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-gray-200 bg-white hover:border-violet-300";
+const errorInputClass = "w-full px-3 py-2 rounded-lg border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-colors border-red-400 bg-red-50";
+const labelClass = "block text-xs font-semibold text-gray-700 mb-1";
 
 export default function SolutionPage({
   params,
@@ -153,7 +153,7 @@ export default function SolutionPage({
           </div>
         </header>
 
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+        <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 space-y-8">
 
           {/* Hero banner */}
           <section className={`${solution.color} rounded-2xl p-8 text-white shadow-xl`}>
@@ -169,203 +169,208 @@ export default function SolutionPage({
             </div>
           </section>
 
-          {/* Features + Live Preview */}
-          <section className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-7 space-y-5">
-              <h2 className="text-xl font-bold text-gray-900">Key Features</h2>
-              <ul className="space-y-3">
+          {/* 3-Column Row: Live Preview | Key Features | Contact Form */}
+          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+            {/* Column 1 — Live Preview */}
+            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 space-y-4">
+              <h2 className="text-lg font-bold text-gray-900">Live Preview</h2>
+              {solution.mockUI}
+            </div>
+
+            {/* Column 2 — Key Features */}
+            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 space-y-4">
+              <h2 className="text-lg font-bold text-gray-900">Key Features</h2>
+              <ul className="space-y-2.5">
                 {solution.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-3 text-gray-700">
+                  <li key={i} className="flex items-start gap-2.5 text-gray-700">
                     <span className={`mt-0.5 w-5 h-5 rounded-full ${solution.color} text-white flex items-center justify-center text-xs font-bold flex-shrink-0`}>✓</span>
                     <span className="text-sm leading-relaxed">{feature}</span>
                   </li>
                 ))}
               </ul>
-              <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="grid grid-cols-3 gap-2 pt-2">
                 {[{ label: "Clients", value: "500+" }, { label: "Uptime", value: "99.9%" }, { label: "Support", value: "24/7" }].map((stat, i) => (
-                  <div key={i} className="bg-violet-50 rounded-xl p-3 text-center">
-                    <p className="text-lg font-extrabold text-violet-700">{stat.value}</p>
+                  <div key={i} className="bg-violet-50 rounded-xl p-2.5 text-center">
+                    <p className="text-base font-extrabold text-violet-700">{stat.value}</p>
                     <p className="text-xs text-gray-500 mt-0.5">{stat.label}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-7 space-y-4">
-              <h2 className="text-xl font-bold text-gray-900">Live Preview</h2>
-              {solution.mockUI}
-            </div>
-          </section>
 
-          {/* Client Query Form */}
-          <section id="contact" className="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
-            <div className={`${solution.color} px-8 py-6 text-white`}>
-              <h2 className="text-2xl font-bold">Get This Solution</h2>
-              <p className="text-white/75 text-sm mt-1">Fill in your details and our team will reach out within 24 hours.</p>
-            </div>
+            {/* Column 3 — Contact Form */}
+            <div id="contact" className="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden flex flex-col">
+              <div className={`${solution.color} px-5 py-4 text-white`}>
+                <h2 className="text-lg font-bold">Get This Solution</h2>
+                <p className="text-white/75 text-xs mt-0.5">Fill in your details and our team will reach out within 24 hours.</p>
+              </div>
 
-            <div className="p-8">
-              {submitted ? (
-                <div className="text-center py-10 space-y-4">
-                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mx-auto">✅</div>
-                  <h3 className="text-2xl font-bold text-gray-800">Request Submitted!</h3>
-                  <p className="text-gray-500 max-w-sm mx-auto">
-                    Thanks, <span className="font-semibold text-gray-700">{form.name}</span>! Our team will contact you shortly about the{" "}
-                    <span className="font-semibold text-gray-700">{solution.title}</span> solution.
-                  </p>
-                  <div className="flex gap-3 justify-center pt-2">
+              <div className="p-5 overflow-y-auto">
+                {submitted ? (
+                  <div className="text-center py-8 space-y-4">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mx-auto">✅</div>
+                    <h3 className="text-xl font-bold text-gray-800">Request Submitted!</h3>
+                    <p className="text-gray-500 text-sm max-w-xs mx-auto">
+                      Thanks, <span className="font-semibold text-gray-700">{form.name}</span>! Our team will contact you shortly about the{" "}
+                      <span className="font-semibold text-gray-700">{solution.title}</span> solution.
+                    </p>
+                    <div className="flex gap-3 justify-center pt-2">
+                      <button
+                        onClick={() => { setSubmitted(false); setForm(emptyForm); }}
+                        className="px-4 py-2 border border-gray-200 text-gray-600 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-colors"
+                      >
+                        Submit Another
+                      </button>
+                      <Link href="/" className={`px-4 py-2 ${solution.color} text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity`}>
+                        Back to Solutions
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-3">
+
+                    {/* Personal Info */}
+                    <div>
+                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="h-px flex-1 bg-gray-100" />Personal Info<span className="h-px flex-1 bg-gray-100" />
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Field id="name" label="Full Name" required error={errors.name}>
+                          <input id="name" type="text" placeholder="John Smith" value={form.name}
+                            onChange={(e) => handleChange("name", e.target.value)}
+                            className={errors.name ? errorInputClass : inputClass} />
+                        </Field>
+                        <Field id="email" label="Email" required error={errors.email}>
+                          <input id="email" type="email" placeholder="john@company.com" value={form.email}
+                            onChange={(e) => handleChange("email", e.target.value)}
+                            className={errors.email ? errorInputClass : inputClass} />
+                        </Field>
+                        <Field id="phone" label="Phone" required error={errors.phone}>
+                          <input id="phone" type="tel" placeholder="+1 555 000 1234" value={form.phone}
+                            onChange={(e) => handleChange("phone", e.target.value)}
+                            className={errors.phone ? errorInputClass : inputClass} />
+                        </Field>
+                        <Field id="location" label="Location">
+                          <input id="location" type="text" placeholder="New York, USA" value={form.location}
+                            onChange={(e) => handleChange("location", e.target.value)}
+                            className={inputClass} />
+                        </Field>
+                      </div>
+                    </div>
+
+                    {/* Business Info */}
+                    <div>
+                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="h-px flex-1 bg-gray-100" />Business Info<span className="h-px flex-1 bg-gray-100" />
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Field id="companyName" label="Company">
+                          <input id="companyName" type="text" placeholder="Acme Corp" value={form.companyName}
+                            onChange={(e) => handleChange("companyName", e.target.value)}
+                            className={inputClass} />
+                        </Field>
+                        <Field id="website" label="Website">
+                          <input id="website" type="url" placeholder="https://yourcompany.com" value={form.website}
+                            onChange={(e) => handleChange("website", e.target.value)}
+                            className={inputClass} />
+                        </Field>
+                        <Field id="businessType" label="Business Type" required error={errors.businessType}>
+                          <select id="businessType" value={form.businessType}
+                            onChange={(e) => handleChange("businessType", e.target.value)}
+                            className={`appearance-none ${errors.businessType ? errorInputClass : inputClass}`}>
+                            <option value="">Select type</option>
+                            {businessTypes.map((t) => <option key={t}>{t}</option>)}
+                          </select>
+                        </Field>
+                        <Field id="location2" label="City / Country">
+                          <input id="location2" type="text" placeholder="City, Country" value={form.location}
+                            onChange={(e) => handleChange("location", e.target.value)}
+                            className={inputClass} />
+                        </Field>
+                      </div>
+                    </div>
+
+                    {/* Project Details */}
+                    <div>
+                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="h-px flex-1 bg-gray-100" />Project Details<span className="h-px flex-1 bg-gray-100" />
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Field id="budget" label="Budget Range">
+                          <select id="budget" value={form.budget}
+                            onChange={(e) => handleChange("budget", e.target.value)}
+                            className={`appearance-none ${inputClass}`}>
+                            <option value="">Select budget</option>
+                            {budgetOptions.map((b) => <option key={b}>{b}</option>)}
+                          </select>
+                        </Field>
+                        <Field id="timeline" label="Timeline">
+                          <select id="timeline" value={form.timeline}
+                            onChange={(e) => handleChange("timeline", e.target.value)}
+                            className={`appearance-none ${inputClass}`}>
+                            <option value="">Select timeline</option>
+                            {timelineOptions.map((t) => <option key={t}>{t}</option>)}
+                          </select>
+                        </Field>
+                        <div className="col-span-2">
+                          <Field id="projectRequirement" label="Project Requirements">
+                            <textarea id="projectRequirement" rows={2}
+                              placeholder="Describe what you need — features, integrations, scale, etc."
+                              value={form.projectRequirement}
+                              onChange={(e) => handleChange("projectRequirement", e.target.value)}
+                              className={`${inputClass} resize-none`} />
+                          </Field>
+                        </div>
+                        <div className="col-span-2">
+                          <Field id="message" label="Additional Message">
+                            <textarea id="message" rows={2}
+                              placeholder="Any other details or questions…"
+                              value={form.message}
+                              onChange={(e) => handleChange("message", e.target.value)}
+                              className={`${inputClass} resize-none`} />
+                          </Field>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Attachments */}
+                    <div>
+                      <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="h-px flex-1 bg-gray-100" />Attachments<span className="h-px flex-1 bg-gray-100" />
+                      </h3>
+                      <div
+                        onClick={() => fileRef.current?.click()}
+                        className="border-2 border-dashed border-violet-200 rounded-xl p-3 text-center cursor-pointer hover:border-violet-400 hover:bg-violet-50 transition-colors"
+                      >
+                        <input ref={fileRef} type="file" className="hidden" onChange={handleFile}
+                          accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" />
+                        <div className="text-xl mb-0.5">📎</div>
+                        {form.file ? (
+                          <p className="text-xs font-semibold text-violet-700">{form.file.name}</p>
+                        ) : (
+                          <>
+                            <p className="text-xs font-semibold text-gray-700">Click to upload a file</p>
+                            <p className="text-xs text-gray-400">PDF, DOC, XLS, PNG, JPG — max 10MB</p>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
                     <button
-                      onClick={() => { setSubmitted(false); setForm(emptyForm); }}
-                      className="px-6 py-2.5 border border-gray-200 text-gray-600 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                      type="submit"
+                      className={`w-full py-2.5 rounded-xl text-white font-bold text-sm
+                        transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.01]
+                        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-400
+                        ${solution.color}`}
                     >
-                      Submit Another
+                      Submit Request →
                     </button>
-                    <Link href="/" className={`px-6 py-2.5 ${solution.color} text-white rounded-xl font-semibold hover:opacity-90 transition-opacity`}>
-                      Back to Solutions
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
-
-                  {/* Section: Personal Info */}
-                  <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <span className="h-px flex-1 bg-gray-100" />Personal Information<span className="h-px flex-1 bg-gray-100" />
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <Field id="name" label="Full Name" required error={errors.name}>
-                        <input id="name" type="text" placeholder="e.g. John Smith" value={form.name}
-                          onChange={(e) => handleChange("name", e.target.value)}
-                          className={errors.name ? errorInputClass : inputClass} />
-                      </Field>
-                      <Field id="email" label="Email Address" required error={errors.email}>
-                        <input id="email" type="email" placeholder="e.g. john@company.com" value={form.email}
-                          onChange={(e) => handleChange("email", e.target.value)}
-                          className={errors.email ? errorInputClass : inputClass} />
-                      </Field>
-                      <Field id="phone" label="Phone Number" required error={errors.phone}>
-                        <input id="phone" type="tel" placeholder="e.g. +1 555 000 1234" value={form.phone}
-                          onChange={(e) => handleChange("phone", e.target.value)}
-                          className={errors.phone ? errorInputClass : inputClass} />
-                      </Field>
-                      <Field id="location" label="Location">
-                        <input id="location" type="text" placeholder="e.g. New York, USA" value={form.location}
-                          onChange={(e) => handleChange("location", e.target.value)}
-                          className={inputClass} />
-                      </Field>
-                    </div>
-                  </div>
-
-                  {/* Section: Business Info */}
-                  <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <span className="h-px flex-1 bg-gray-100" />Business Information<span className="h-px flex-1 bg-gray-100" />
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <Field id="companyName" label="Company Name">
-                        <input id="companyName" type="text" placeholder="e.g. Acme Corp" value={form.companyName}
-                          onChange={(e) => handleChange("companyName", e.target.value)}
-                          className={inputClass} />
-                      </Field>
-                      <Field id="website" label="Website">
-                        <input id="website" type="url" placeholder="e.g. https://yourcompany.com" value={form.website}
-                          onChange={(e) => handleChange("website", e.target.value)}
-                          className={inputClass} />
-                      </Field>
-                      <Field id="businessType" label="Business Type" required error={errors.businessType}>
-                        <select id="businessType" value={form.businessType}
-                          onChange={(e) => handleChange("businessType", e.target.value)}
-                          className={`appearance-none ${errors.businessType ? errorInputClass : inputClass}`}>
-                          <option value="">Select your business type</option>
-                          {businessTypes.map((t) => <option key={t}>{t}</option>)}
-                        </select>
-                      </Field>
-                      <Field id="location2" label="Location">
-                        <input id="location2" type="text" placeholder="City, Country" value={form.location}
-                          onChange={(e) => handleChange("location", e.target.value)}
-                          className={inputClass} />
-                      </Field>
-                    </div>
-                  </div>
-
-                  {/* Section: Project Details */}
-                  <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <span className="h-px flex-1 bg-gray-100" />Project Details<span className="h-px flex-1 bg-gray-100" />
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <Field id="budget" label="Budget Range">
-                        <select id="budget" value={form.budget}
-                          onChange={(e) => handleChange("budget", e.target.value)}
-                          className={`appearance-none ${inputClass}`}>
-                          <option value="">Select budget range</option>
-                          {budgetOptions.map((b) => <option key={b}>{b}</option>)}
-                        </select>
-                      </Field>
-                      <Field id="timeline" label="Project Timeline">
-                        <select id="timeline" value={form.timeline}
-                          onChange={(e) => handleChange("timeline", e.target.value)}
-                          className={`appearance-none ${inputClass}`}>
-                          <option value="">Select timeline</option>
-                          {timelineOptions.map((t) => <option key={t}>{t}</option>)}
-                        </select>
-                      </Field>
-                      <div className="sm:col-span-2">
-                        <Field id="projectRequirement" label="Project Requirements">
-                          <textarea id="projectRequirement" rows={3}
-                            placeholder="Describe what you need — features, integrations, scale, etc."
-                            value={form.projectRequirement}
-                            onChange={(e) => handleChange("projectRequirement", e.target.value)}
-                            className={`${inputClass} resize-none`} />
-                        </Field>
-                      </div>
-                      <div className="sm:col-span-2">
-                        <Field id="message" label="Additional Message">
-                          <textarea id="message" rows={3}
-                            placeholder="Any other details, questions, or context you'd like to share…"
-                            value={form.message}
-                            onChange={(e) => handleChange("message", e.target.value)}
-                            className={`${inputClass} resize-none`} />
-                        </Field>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* File Upload */}
-                  <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <span className="h-px flex-1 bg-gray-100" />Attachments<span className="h-px flex-1 bg-gray-100" />
-                    </h3>
-                    <div
-                      onClick={() => fileRef.current?.click()}
-                      className="border-2 border-dashed border-violet-200 rounded-xl p-6 text-center cursor-pointer hover:border-violet-400 hover:bg-violet-50 transition-colors"
-                    >
-                      <input ref={fileRef} type="file" className="hidden" onChange={handleFile}
-                        accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" />
-                      <div className="text-3xl mb-2">📎</div>
-                      {form.file ? (
-                        <p className="text-sm font-semibold text-violet-700">{form.file.name}</p>
-                      ) : (
-                        <>
-                          <p className="text-sm font-semibold text-gray-700">Click to upload a file</p>
-                          <p className="text-xs text-gray-400 mt-1">PDF, DOC, XLS, PNG, JPG — max 10MB</p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className={`w-full py-3.5 rounded-xl text-white font-bold text-base
-                      transition-all duration-200 hover:opacity-90 hover:shadow-lg hover:scale-[1.01]
-                      focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-400
-                      ${solution.color}`}
-                  >
-                    Submit Request →
-                  </button>
-                </form>
-              )}
+                  </form>
+                )}
+              </div>
             </div>
+
           </section>
         </main>
 

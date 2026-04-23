@@ -18,13 +18,13 @@ const initialQueries: Query[] = [
   { id: 2, name: "Rahul Mehta", business: "Construction & Real Estate", phone: "9812345678", solution: "Construction", date: "2026-04-22", status: "pending" },
   { id: 3, name: "Priya Kapoor", business: "IT & Software", phone: "9988776655", solution: "CRM", date: "2026-04-21", status: "resolved" },
   { id: 4, name: "Amit Verma", business: "Education", phone: "9765432100", solution: "School Software Management", date: "2026-04-21", status: "pending" },
-  { id: 5, name: "Neha Singh", business: "Finance & Banking", phone: "9654321098", solution: "HR Payroll", date: "2026-04-20", status: "resolved" },
-  { id: 6, name: "Vikram Joshi", business: "Healthcare", phone: "9543210987", solution: "Attendance", date: "2026-04-20", status: "resolved" },
+  { id: 5, name: "Neha Singh", business: "Finance & Banking", phone: "9654321098", solution: "HR Payroll / Attendance", date: "2026-04-20", status: "resolved" },
+  { id: 6, name: "Vikram Joshi", business: "Healthcare", phone: "9543210987", solution: "HR Payroll / Attendance", date: "2026-04-20", status: "resolved" },
   { id: 7, name: "Sunita Patel", business: "Restaurant / Food & Beverage", phone: "9432109876", solution: "Restaurant", date: "2026-04-19", status: "pending" },
   { id: 8, name: "Deepak Rao", business: "Manufacturing", phone: "9321098765", solution: "CRM", date: "2026-04-19", status: "pending" },
 ];
 
-const solutionOptions = ["All", "Restaurant", "Construction", "CRM", "HR Payroll", "Attendance", "School Software Management"];
+const solutionOptions = ["All", "Restaurant", "Construction", "CRM", "HR Payroll / Attendance", "School Software Management"];
 const navItems = [
   { label: "Dashboard", icon: "📊", id: "dashboard" },
   { label: "Queries", icon: "📋", id: "queries" },
