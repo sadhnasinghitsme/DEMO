@@ -75,6 +75,13 @@ export default function Home() {
             <nav className="hidden sm:flex items-center gap-6 text-sm text-gray-600">
               <a href="#solutions" className="hover:text-violet-600 transition-colors">Solutions</a>
               <a href="#contact" className="hover:text-violet-600 transition-colors">Contact</a>
+              <a href="/features" className="hover:text-violet-600 transition-colors">Features</a>
+              <a
+                href="/book-demo"
+                className="px-4 py-2 bg-violet-600 text-white rounded-xl font-semibold text-sm hover:bg-violet-700 hover:shadow-md hover:scale-[1.02] transition-all duration-200"
+              >
+                Book a Demo
+              </a>
             </nav>
           </div>
         </header>
